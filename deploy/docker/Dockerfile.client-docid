@@ -1,0 +1,6 @@
+# HexSign client with an idempotent document-id stamp.
+# Build from the REPO ROOT:  docker build -f deploy/docker/Dockerfile.client-docid -t hexflow/opensign-client:12.1 .
+FROM hexflow/opensign-client:12.0
+COPY scripts/patch_docid_stamp.js /tmp/patch_docid_stamp.js
+RUN node /tmp/patch_docid_stamp.js /usr/src/app/build/assets/main-DU-HaleT.js \
+ && test "$(grep -o 'HEXSIGN-STAMPED' /usr/src/app/build/assets/main-DU-HaleT.js | wc -l)" = "2"
